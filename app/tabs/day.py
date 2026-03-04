@@ -40,13 +40,11 @@ class DayTabMixin:
         self.day_body = ttk.Frame(self.day_tab, padding=10)
         self.day_body.pack(fill="both", expand=True)
 
-        # Top priorities box
         self.priorities_frame = ttk.LabelFrame(self.day_body, text="🚀 Top Priorities (1–3)", padding=10)
         self.priorities_frame.pack(fill="x", pady=(0, 10))
         self.priorities_list = ttk.Frame(self.priorities_frame)
         self.priorities_list.pack(fill="x")
 
-        # Events box
         self.events_frame = ttk.LabelFrame(self.day_body, text="🛰 Events", padding=10)
         self.events_frame.pack(fill="x", pady=(0, 10))
 
@@ -57,7 +55,6 @@ class DayTabMixin:
         self.events_list = ttk.Frame(self.events_frame)
         self.events_list.pack(fill="x", pady=(8, 0))
 
-        # Hourly breakdown
         self.hourly_frame = ttk.LabelFrame(self.day_body, text="⏱ Hourly Breakdown", padding=10)
         self.hourly_frame.pack(fill="both", expand=True)
 
@@ -72,7 +69,6 @@ class DayTabMixin:
         self.hourly_canvas.pack(side="left", fill="both", expand=True)
         self.hourly_scroll.pack(side="right", fill="y")
 
-        # Task sections container
         self.sections_frame = ttk.Frame(self.day_body)
         self.sections_frame.pack(fill="both", expand=True)
 
@@ -125,7 +121,6 @@ class DayTabMixin:
         tasks = fetch_tasks_for_date(self.user_id, self.selected_date)
         events = fetch_events_for_day(self.user_id, self.selected_date, include_holidays=True)
 
-        # Hourly breakdown
         for hour in range(24):
             hour_str = f"{hour:02d}:00"
             row = ttk.Frame(self.hourly_inner)
@@ -145,7 +140,6 @@ class DayTabMixin:
             ttk.Button(row, text="＋", width=3,
                        command=lambda hh=hour_str: self._ui_add_event_dialog(default_start_hhmm=hh)).pack(side="right")
 
-        # Events list
         if not events:
             ttk.Label(self.events_list, text="No events today.").pack(anchor="w")
         else:
@@ -163,7 +157,6 @@ class DayTabMixin:
                 ttk.Button(row, text="🗑", width=3,
                            command=lambda eid=ev["id"]: self._ui_delete_event(eid)).pack(side="right")
 
-        # Priorities
         prioritized = sorted([t for t in tasks if int(t["priority"]) > 0],
                              key=lambda r: int(r["priority"]))
         if not prioritized:

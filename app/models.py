@@ -48,7 +48,7 @@ def set_task_star(task_id: int, is_starred: bool):
         conn.commit()
 
 def set_task_priority(task_id: int, priority: int):
-    # priority: 0,1,2,3
+    # 0 = no priority, 1-3 shows in the top bar
     if priority not in (0, 1, 2, 3):
         raise ValueError("Invalid priority")
     with get_conn() as conn:
@@ -77,14 +77,11 @@ def delete_task(task_id: int):
         conn.commit()
 
 def add_event(user_id: int, title: str, start_dt: str, end_dt: str, description: str = "", all_day: bool = False, holiday_flag: bool = False):
-    """
-    start_dt/end_dt: ISO strings like "2026-03-03 13:00"
-    """
+    # start_dt / end_dt format: "YYYY-MM-DD HH:MM"
     title = title.strip()
     if not title:
         return None
 
-    # Basic validation
     s = datetime.strptime(start_dt, "%Y-%m-%d %H:%M")
     e = datetime.strptime(end_dt, "%Y-%m-%d %H:%M")
     if e <= s:
@@ -107,9 +104,6 @@ def delete_event(event_id: int):
         conn.commit()
 
 def fetch_events_for_day(user_id: int, day: date, include_holidays: bool = True):
-    """
-    Returns events that overlap the given day.
-    """
     day_start = f"{day.isoformat()} 00:00"
     day_end = f"{day.isoformat()} 23:59"
 
@@ -130,10 +124,6 @@ def fetch_events_for_day(user_id: int, day: date, include_holidays: bool = True)
         return conn.execute(query, params).fetchall()
     
 def fetch_events_in_range(user_id: int, start_dt: str, end_dt: str, include_holidays: bool = True):
-    """
-    start_dt/end_dt: ISO strings like "2026-03-01 00:00"
-    Returns events that overlap the range.
-    """
     query = """
         SELECT id, title, description, start_dt, end_dt, all_day, holiday_flag
         FROM events

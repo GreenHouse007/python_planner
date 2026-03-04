@@ -45,12 +45,10 @@ class YearTabMixin:
                 cal_frame = ttk.Frame(cell)
                 cal_frame.pack(fill="x", pady=(2, 0))
 
-                # Day-of-week header (Sunday-first)
                 for ci, dow_name in enumerate(["S", "M", "T", "W", "T", "F", "S"]):
                     ttk.Label(cal_frame, text=dow_name, width=3, anchor="center",
                               font=("Segoe UI", 7, "bold")).grid(row=0, column=ci)
 
-                # 42 day-number labels (6 rows × 7 cols)
                 day_labels = []
                 for ri in range(6):
                     for ci in range(7):
@@ -59,7 +57,6 @@ class YearTabMixin:
                         lbl.grid(row=ri + 1, column=ci)
                         day_labels.append(lbl)
 
-                # Bottom row: stats + Open Month button
                 bottom = ttk.Frame(cell)
                 bottom.pack(fill="x", pady=(4, 0))
 
@@ -89,7 +86,7 @@ class YearTabMixin:
         self.year_title_var.set(f"Year Overview: {self.year_cursor}")
 
         today = date.today()
-        cal = calendar.Calendar(firstweekday=6)  # Sunday-first
+        cal = calendar.Calendar(firstweekday=6)  # Sun=0 to match the rest of the app
 
         for month_num, stats_lbl, day_labels in self.year_cells:
             ev_count = count_events_in_month(self.user_id, self.year_cursor, month_num, include_holidays=True)
@@ -106,6 +103,7 @@ class YearTabMixin:
             for i, lbl in enumerate(day_labels):
                 day_num = flat[i]
                 if day_num == 0:
+                    # 0 = empty slot, not a real day
                     lbl.configure(text="", foreground="black", font=("Segoe UI", 7))
                     lbl.unbind("<Button-1>")
                 else:

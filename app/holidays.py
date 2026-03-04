@@ -2,14 +2,12 @@ from datetime import date, timedelta
 
 
 def _nth_weekday(year: int, month: int, weekday: int, n: int) -> date:
-    """Return the nth occurrence of weekday (0=Mon…6=Sun) in the given month."""
     first = date(year, month, 1)
     delta = (weekday - first.weekday()) % 7
     return first + timedelta(days=delta + (n - 1) * 7)
 
 
 def _last_weekday(year: int, month: int, weekday: int) -> date:
-    """Return the last occurrence of weekday in the given month."""
     if month == 12:
         last = date(year + 1, 1, 1) - timedelta(days=1)
     else:
@@ -19,7 +17,6 @@ def _last_weekday(year: int, month: int, weekday: int) -> date:
 
 
 def get_federal_holidays(year: int) -> list[tuple[date, str]]:
-    """Return a list of (date, name) for the 11 US federal holidays."""
     return [
         (date(year, 1, 1),               "New Year's Day"),
         (_nth_weekday(year, 1, 0, 3),    "Martin Luther King Jr. Day"),

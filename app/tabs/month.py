@@ -18,13 +18,11 @@ class MonthTabMixin:
 
         ttk.Button(header, text="Go to Today", command=self._month_go_today).pack(side="right")
 
-        # Day-of-week header
         dow = ttk.Frame(self.month_tab, padding=(10, 0, 10, 6))
         dow.pack(fill="x")
         for name in ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]:
             ttk.Label(dow, text=name, width=16, anchor="center").pack(side="left", expand=True, fill="x")
 
-        # 6×7 cell grid
         self.month_grid = ttk.Frame(self.month_tab, padding=10)
         self.month_grid.pack(fill="both", expand=True)
 
@@ -69,7 +67,7 @@ class MonthTabMixin:
         self.month_title_var.set(self.month_cursor.strftime("%B %Y"))
 
         first = self.month_cursor
-        start_offset = (first.weekday() + 1) % 7  # Sun=0
+        start_offset = (first.weekday() + 1) % 7  # weekday() is Mon=0, +1 wraps so Sun=0
         grid_start = first - timedelta(days=start_offset)
         grid_days = [grid_start + timedelta(days=i) for i in range(42)]
 

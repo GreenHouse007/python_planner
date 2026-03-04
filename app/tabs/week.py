@@ -43,7 +43,7 @@ class WeekTabMixin:
         self.refresh_week()
 
     def _start_of_week(self, d: date) -> date:
-        offset = (d.weekday() + 1) % 7  # Sun=0
+        offset = (d.weekday() + 1) % 7  # weekday() is Mon=0, +1 wraps so Sun=0
         return d - timedelta(days=offset)
 
     def _prev_week(self):
